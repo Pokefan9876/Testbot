@@ -883,9 +883,4 @@ tree.add_command(settings)
 
 # ====================================================================== #
 
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    token = os.getenv("DISCORD_TOKEN")
-    if not token:
-        raise SystemExit("Missing DISCORD_TOKEN environment variable. Set it in your host panel (or your shell).")
-    bot.run(token, log_handler=None)
+bot.run(os.getenv('DISCORD_TOKEN'))
