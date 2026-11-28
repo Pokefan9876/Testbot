@@ -3,6 +3,7 @@ import discord
 GUILD_ID = 1575192410441388162
 WELCOME_CHANNEL_ID = 1575929196650299582
 UNVERIFIED_ROLE_NAME = "Unverified"
+VERIFIED_ROLE_NAME = "Verified"
 
 
 async def send_welcome(member: discord.Member):
@@ -37,3 +38,23 @@ async def assign_unverified(member: discord.Member):
         print("Missing Manage Roles permission, or the bot's role is below Unverified")
     except discord.HTTPException as e:
         print(f"Failed to assign Unverified role: {e}")
+
+
+async def verify_member(member: discord.Member) -> str:
+    """Swaps Unverified for Verified. Returns: ok, already, no_role, forbidden, error."""
+    unverified = discord.utils.get(member.guild.roles, name=UNVERIFIED_ROLE_NAME)
+    verified = discord.utils.get(member.guild.roles, name=VERIFIED_ROLE_NAME)
+    if unverified is None or verified is None:
+        return "no_role"
+    if verified in member.roles and unverified not in member.roles:
+        return "already"
+
+    try:
+        await member.add_roles(verified, reason="Verified via /verify")
+        if unverified in member.roles:
+            await member.remove_roles(unverified, reason="Verified via /verify")
+    except discord.Forbidden:
+        return "forbidden"
+    except discord.HTTPException:
+        return "error"
+    return "ok"
