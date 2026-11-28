@@ -2,8 +2,8 @@ import discord
 
 GUILD_ID = 1575192410441388162
 WELCOME_CHANNEL_ID = 1575929196650299582
-UNVERIFIED_ROLE_NAME = "Unverified"
-VERIFIED_ROLE_NAME = "• [Community] "
+UNVERIFIED_ROLE_ID = 0  # TODO: paste your Unverified role ID
+VERIFIED_ROLE_ID = 0  # TODO: paste your Verified role ID
 
 
 async def send_welcome(member: discord.Member):
@@ -27,9 +27,9 @@ async def assign_unverified(member: discord.Member):
     if member.bot or member.guild.id != GUILD_ID:
         return
 
-    role = discord.utils.get(member.guild.roles, name=UNVERIFIED_ROLE_NAME)
+    role = member.guild.get_role(UNVERIFIED_ROLE_ID)
     if role is None:
-        print(f"Role '{UNVERIFIED_ROLE_NAME}' not found in {member.guild.name}")
+        print(f"Unverified role (ID {UNVERIFIED_ROLE_ID}) not found in {member.guild.name}")
         return
 
     try:
@@ -42,8 +42,8 @@ async def assign_unverified(member: discord.Member):
 
 async def verify_member(member: discord.Member) -> str:
     """Swaps Unverified for Verified. Returns: ok, already, no_role, forbidden, error."""
-    unverified = discord.utils.get(member.guild.roles, name=UNVERIFIED_ROLE_NAME)
-    verified = discord.utils.get(member.guild.roles, name=VERIFIED_ROLE_NAME)
+    unverified = member.guild.get_role(UNVERIFIED_ROLE_ID)
+    verified = member.guild.get_role(VERIFIED_ROLE_ID)
     if unverified is None or verified is None:
         return "no_role"
     if verified in member.roles and unverified not in member.roles:
