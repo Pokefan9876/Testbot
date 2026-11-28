@@ -7,11 +7,13 @@ from utils import GUILD_ID, assign_unverified, send_welcome, verify_member
 
 intents = discord.Intents.default()
 intents.members = True  # needed for on_member_join
+intents.message_content = True  # needed for ticket transcripts
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 
 @bot.event
 async def setup_hook():
+    await bot.load_extension("tickets")  # must load before syncing
     await bot.tree.sync()  # registers slash commands globally
 
 
