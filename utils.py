@@ -2,8 +2,8 @@ import discord
 
 GUILD_ID = 1575192410441388162
 WELCOME_CHANNEL_ID = 1575929196650299582
-UNVERIFIED_ROLE_ID = 0  # TODO: paste your Unverified role ID
-VERIFIED_ROLE_ID = 0  # TODO: paste your Verified role ID
+UNVERIFIED_ROLE_ID = 1575431208123240479  # TODO: paste your Unverified role ID
+VERIFIED_ROLE_ID = 1575427454871543901  # TODO: paste your Verified role ID
 
 
 async def send_welcome(member: discord.Member):
