@@ -3,7 +3,7 @@ import os
 import discord
 from discord.ext import commands
 
-from utils import send_welcome
+from utils import assign_unverified, send_welcome
 
 intents = discord.Intents.default()
 intents.members = True  # needed for on_member_join
@@ -22,6 +22,7 @@ async def on_ready():
 
 @bot.event
 async def on_member_join(member: discord.Member):
+    await assign_unverified(member)
     await send_welcome(member)
 
 
