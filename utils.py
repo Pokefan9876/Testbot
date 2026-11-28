@@ -3,7 +3,7 @@ import discord
 GUILD_ID = 1575192410441388162
 WELCOME_CHANNEL_ID = 1575929196650299582
 UNVERIFIED_ROLE_NAME = "Unverified"
-VERIFIED_ROLE_NAME = "Verified"
+VERIFIED_ROLE_NAME = "• [Community] "
 
 
 async def send_welcome(member: discord.Member):
